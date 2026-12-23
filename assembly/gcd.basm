@@ -7,7 +7,7 @@ case1:          ; a > b
 
 loop1:
     SUB b
-    JC case2    ; b < a, so jump to case 2
+    JC case2    ; b > a, so jump to case 2
     JZ done     ; we're done!
     STA a
 
@@ -21,7 +21,7 @@ case2:          ; b > a
 
 loop2:
     SUB a
-    JC case1    ; a > a, so jump to case 1
+    JC case1    ; a > b, so jump to case 1
     JZ done     ; we're done!
     STA b
     JMP loop2   ; store current result and loop

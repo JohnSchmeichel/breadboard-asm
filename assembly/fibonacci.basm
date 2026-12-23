@@ -24,13 +24,13 @@ loop:
     JMP loop
 
 reset:
-    LDI 0
-    STA p   ; set p: 0
     LDI 1
-    STA n   ; set n: 1
+    STA p   ; set p: 1
+    LDI 0
+    STA n   ; set n: 0
 
 ; data variables are interpreted as NOP (high nibble 0b0000) to avoid a jump
 
 .data
-    p: 0
-    n: 1
+    p: 1
+    n: 0

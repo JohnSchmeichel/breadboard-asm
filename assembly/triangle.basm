@@ -1,0 +1,26 @@
+; computes the triangle numbers
+
+.code
+
+start:
+    LDI 0       ; clear variables
+    STA n
+    STA t
+
+loop:
+    OUT         ; output triangle number (t is in the accumulator)
+    LDA n
+    ADI 1
+    STA n       ; increase n by 1
+    ADD t       ; compute next triangle number
+    JC done     ; check for overflow
+    STA t       ; store (and output on next iteration)
+    JMP loop
+
+done:
+    ; JMP start ; repeat sequence, or
+    HLT
+
+.data
+    n: 0
+    t: 0
