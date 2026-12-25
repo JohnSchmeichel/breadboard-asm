@@ -1,0 +1,29 @@
+; determines if a value is prime
+; if prime the value is output, if not, the first divisor is output
+
+.code
+    LDI 1
+    STA x
+
+next:
+    ; LDA x
+    ; ADI 1
+    ; STA x
+    INC x
+    LDA n
+
+sub:
+    SUB x
+    JC next     ; borrowed, so doesn't divide
+    JNZ sub
+    ; JZ done     ; divides, so composite or prime
+    ; JMP sub
+
+done:
+    LDA x
+    OUT
+    HLT
+
+.data
+    x: 0
+    n: 169

@@ -66,7 +66,9 @@ The assembly language supports the following instructions:
 - `CPI` - Compare immediate
 - `JMP` - Jump
 - `JC` - Jump if carry
+- `JNC` - Jump if not carry
 - `JZ` - Jump if zero
+- `JNZ` - Jump if not zero
 - `OUT` - Output
 - `HLT` - Halt
 

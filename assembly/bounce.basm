@@ -1,0 +1,30 @@
+; bounces between the specified bounds
+
+.code
+
+    LDA a
+
+up:
+    OUT
+    ADI 1
+    CMP b
+    JC up
+
+down:
+    OUT
+    SBI 1
+    CMP a
+    JZ reset
+    JMP down
+
+reset:
+    ; ADI 1
+    ; STA a
+    INC a
+    CMP b
+    JC up
+    HLT
+
+.data
+    a: 0
+    b: 8

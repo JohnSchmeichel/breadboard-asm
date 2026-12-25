@@ -1,21 +1,37 @@
-; lolz
+; calculates primes by checking divisibility of 2 to x - 1
 
 .code
-    LDI 2
-    OUT
-    LDI 3
-    OUT
-    LDI 5
-    OUT
-    LDI 7
-    OUT
-    LDI 11
-    OUT
-    LDI 13
-    OUT
-    LDA n17
-    OUT
-    HLT
+
+prime:
+    OUT         ; found a prime! output and fallthrough to next
+
+next:
+    LDI 1
+    STA n
+    ADD x
+    JC done
+    STA x
+
+loop:
+    ; LDA n
+    ; ADI 1
+    ; STA n
+    INC n
+    CMP x
+    JZ prime    ; tested up to x - 1
+
+    LDA x
+
+sub:
+    SUB n
+    JC loop     ; borrowed, so doesn't divide
+    JZ next     ; evenly divides n, so not prime
+    JMP sub
+
+done:
+    ; will execute data which will NOP then HLT
+    ; HLT
 
 .data
-    n17: 17
+    n: 0
+    x: 1

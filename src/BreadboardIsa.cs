@@ -79,14 +79,38 @@ public class BreadboardIsa : InstructionSet
             case "JC":
                 label = flagCarry ? GetLabel(instruction) : null;
                 return InstructionResult.Jump(label);
+            case "JNC":
+                label = !flagCarry ? GetLabel(instruction) : null;
+                return InstructionResult.Jump(label);
             case "JZ":
                 label = flagZero ? GetLabel(instruction) : null;
                 return InstructionResult.Jump(label);
+            case "JNZ":
+                label = !flagZero ? GetLabel(instruction) : null;
+                return InstructionResult.Jump(label);
+            case "INC":
+                var = GetVariable(instruction);     // IO|MI
+                registerA = memory[var];            // RO|AI|BI
+                registerB = 1;
+                memory[var] = Add();                // SO|AI|RI|FI|+1
+                return default;
+            case "DEC":
+                var = GetVariable(instruction);     // IO|MI
+                registerA = memory[var];            // RO|AI|BI
+                registerB = 1;
+                memory[var] = Subtract();           // SO|SU|AI|RI|FI|+1
+                return default;
             case "OUT":
                 output = registerA;                 // AO|OI
                 Console.WriteLine("Output: {0}", output);
                 return default;
             case "HLT":
+                Console.WriteLine("Registers:");
+                Console.WriteLine("  A: {0}", registerA);
+                Console.WriteLine("  B: {0}", registerB);
+                Console.WriteLine("Flags:");
+                Console.WriteLine("  C: {0}", flagCarry ? "1" : "0");
+                Console.WriteLine("  Z: {0}", flagZero ? "1" : "0");
                 Console.WriteLine("Memory:");
                 foreach (var variable in memory)
                     Console.WriteLine("  {0}: {1}", variable.Key.Name, variable.Value);
@@ -95,20 +119,22 @@ public class BreadboardIsa : InstructionSet
                 return InstructionResult.Invalid(instruction);
         }
 
-        void Add()
+        byte Add()
         {
             int sum = registerA + registerB;
             registerA = (byte)sum;
             flagCarry = sum > byte.MaxValue;
             flagZero = registerA == 0;
+            return registerA;
         }
 
-        void Subtract()
+        byte Subtract()
         {
             int sub = registerA + ~registerB + 1;
             registerA = (byte)sub;
             flagCarry = sub < 0;
             flagZero = registerA == 0;
+            return registerA;
         }
 
         void Compare()
